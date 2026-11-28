@@ -1,0 +1,10 @@
+{"details":"User opened attachment invoice-0042.pdf","event":"email.attachment.opened","host":"ws-101","source":"email-gateway","timestamp":"2026-10-05T09:02:11Z","user":"alice"}
+{"details":"PowerShell -enc payload executed","event":"edr.process.powershell","host":"ws-101","source":"edr","timestamp":"2026-10-05T09:04:37Z","user":"alice"}
+{"details":"Successful interactive logon","event":"auth.logon.success","host":"ws-101","source":"auth","timestamp":"2026-10-05T09:02:05Z","user":"alice"}
+{"details":"First logon to this host for this user","event":"auth.logon.success","host":"srv-db-01","source":"auth","timestamp":"2026-10-05T09:21:44Z","user":"alice"}
+{"details":"SELECT * FROM customers","event":"db.query.privileged","host":"srv-db-01","source":"db-audit","timestamp":"2026-10-05T09:23:02Z","user":"alice"}
+{"details":"SMB connection to file share","event":"auth.logon.success","host":"srv-file-02","source":"auth","timestamp":"2026-10-05T09:47:19Z","user":"alice"}
+{"details":"Outbound connection to 185.220.101.47:443","event":"firewall.egress","host":"ws-101","source":"firewall","timestamp":"2026-10-05T09:31:55Z","user":"alice"}
+{"details":"Archive created: backup-2026-10-05.zip (412 MB)","event":"edr.file.archive","host":"srv-file-02","source":"edr","timestamp":"2026-10-05T10:05:26Z","user":"alice"}
+{"details":"Successful interactive logon","event":"auth.logon.success","host":"srv-backup-03","source":"auth","timestamp":"2026-10-05T23:41:08Z","user":"alice"}
+{"details":"Large outbound transfer (388 MB)","event":"proxy.egress.large","host":"srv-backup-03","source":"proxy","timestamp":"2026-10-05T23:52:31Z","user":"alice"}
