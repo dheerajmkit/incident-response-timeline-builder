@@ -14,6 +14,7 @@ import sys
 
 from ir.parsers import load_events
 from ir.timeline import render_text, render_markdown
+from ir.correlate import sessions, flag_sequences
 from ir.report import summarize
 
 
@@ -22,6 +23,8 @@ def main(argv=None):
     parser.add_argument("events", nargs="+", help="JSONL event file(s)")
     parser.add_argument("--markdown", action="store_true",
                         help="emit the timeline as Markdown")
+    parser.add_argument("--flags", action="store_true",
+                        help="flag suspicious sequences after the timeline")
     args = parser.parse_args(argv)
 
     all_events = []
@@ -43,6 +46,18 @@ def main(argv=None):
     summary = summarize(all_events)
     print(f"\nsources: {summary['by_source']}")
     print(f"hosts: {summary['hosts']}  users: {summary['users']}")
+    if args.flags:
+        findings = flag_sequences(all_events)
+        print(f"\nflags: {len(findings)}")
+        for f in findings:
+            print(f"[{f['severity']}] {f['check']} ({f['object']}): "
+                  f"{f['message']}")
+        found_sessions = sessions(all_events)
+        print(f"sessions: {len(found_sessions)}")
+        for s in found_sessions:
+            print(f"  {s['user']}@{s['host']}: "
+                  f"{s['start'].strftime('%H:%M')}-"
+                  f"{s['end'].strftime('%H:%M')} UTC, {s['count']} event(s)")
     if errors:
         print(f"warning: {errors} line(s) could not be parsed",
               file=sys.stderr)
