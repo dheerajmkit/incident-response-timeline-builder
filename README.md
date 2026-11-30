@@ -22,6 +22,13 @@ python3 run.py samples/events.jsonl --flags
 Exit codes: `2` = usage error or unreadable file, `1` = at least one
 event could not be parsed, `0` = clean run.
 
+## Day-3 scope
+
+- Unit tests (`tests/test_checks.py`): run with
+  `python3 -m unittest discover -s tests -v`.
+- Full usage guide (`docs/USAGE.md`) and a demo script
+  (`examples/run-all.sh`).
+
 ## Day-2 scope
 
 - Session correlation (`--flags`): events are grouped into
